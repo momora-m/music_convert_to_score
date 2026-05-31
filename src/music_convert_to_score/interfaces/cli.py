@@ -18,6 +18,7 @@ from music_convert_to_score.domain.models import (
 from music_convert_to_score.infrastructure.audio_formats import supported_audio_suffixes_display
 from music_convert_to_score.infrastructure.basic_pitch import BasicPitchTranscriber
 from music_convert_to_score.infrastructure.music21_exporter import Music21ScoreExporter
+from music_convert_to_score.infrastructure.musescore_pdf import MuseScorePdfRenderer
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -43,7 +44,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--midi-only",
         action="store_true",
-        help="Skip MusicXML export",
+        help="Skip MusicXML and PDF export",
+    )
+    parser.add_argument(
+        "--pdf",
+        action="store_true",
+        help="Export PDF sheet music via MuseScore CLI (requires MusicXML step)",
     )
     parser.add_argument(
         "--onset-threshold",
@@ -81,13 +87,23 @@ def job_from_namespace(args: argparse.Namespace) -> TranscriptionJob:
             minimum_note_length_ms=args.minimum_note_length_ms,
         ),
         write_musicxml=not args.midi_only,
+        write_pdf=args.pdf,
     )
 
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    if args.midi_only and args.pdf:
+        print("Error: --pdf cannot be used with --midi-only", file=sys.stderr)
+        return 1
+
     job = job_from_namespace(args)
-    use_case = TranscribeAudioToScore(BasicPitchTranscriber(), Music21ScoreExporter())
+    pdf_renderer = MuseScorePdfRenderer() if job.write_pdf else None
+    use_case = TranscribeAudioToScore(
+        BasicPitchTranscriber(),
+        Music21ScoreExporter(),
+        pdf_renderer,
+    )
 
     try:
         result = use_case.execute(job)
@@ -100,6 +116,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  MIDI:      {midi.path.resolve()}")
     for xml in result.musicxml:
         print(f"  MusicXML:  {xml.path.resolve()}")
+    for pdf in result.pdf:
+        print(f"  PDF:       {pdf.path.resolve()}")
 
     return 0
 

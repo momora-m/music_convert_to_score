@@ -2,7 +2,12 @@ from __future__ import annotations
 
 from typing import Protocol
 
-from music_convert_to_score.domain.models import MidiArtifact, MusicXmlArtifact, TranscriptionJob
+from music_convert_to_score.domain.models import (
+    MidiArtifact,
+    MusicXmlArtifact,
+    PdfArtifact,
+    TranscriptionJob,
+)
 
 
 class AudioTranscriber(Protocol):
@@ -11,3 +16,7 @@ class AudioTranscriber(Protocol):
 
 class ScoreExporter(Protocol):
     def export(self, midi: MidiArtifact) -> MusicXmlArtifact: ...
+
+
+class ScorePdfRenderer(Protocol):
+    def render(self, musicxml: MusicXmlArtifact) -> PdfArtifact: ...

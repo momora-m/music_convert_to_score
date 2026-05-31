@@ -11,6 +11,7 @@ SUPPORTED_AUDIO_SUFFIXES: frozenset[str] = frozenset(
 
 OUTPUT_MIDI_SUFFIXES: frozenset[str] = frozenset({".mid", ".midi"})
 OUTPUT_MUSICXML_SUFFIX = ".musicxml"
+OUTPUT_PDF_SUFFIX = ".pdf"
 
 
 def supported_audio_suffixes_display() -> str:

@@ -53,6 +53,9 @@ cd /path/to/music_convert_to_score
 # MusicXML を出さず MIDI のみ
 ./scripts/run.sh path/to/song.mp3 -o output --midi-only
 
+# PDF も出力（要 MuseScore CLI）
+./scripts/run.sh path/to/song.mp3 -o output --pdf
+
 # 誤検出が多いとき（閾値を上げる例）
 ./scripts/run.sh path/to/song.mp3 -o output --onset-threshold 0.6 --frame-threshold 0.4
 ```
@@ -83,5 +86,12 @@ mise exec -- uv run music-convert-to-score path/to/song.mp3 -o output
 |------|--------|------|
 | MIDI | `.mid` | 常に生成 |
 | MusicXML | `.musicxml` | 既定で生成（`--midi-only` で省略） |
+| PDF | `.pdf` | `--pdf` 指定時（MuseScore CLI が必要） |
 
-MusicXML は [MuseScore](https://musescore.org/) などで開いて確認・編集します。
+**PDF 出力の前提**
+
+- [MuseScore](https://musescore.org/) 4 などをインストールし、`mscore` / `mscore4` が PATH にあること  
+  （macOS では `/Applications/MuseScore 4.app/.../mscore` も自動検出します）
+- 別の場所にある場合: `MUSESCORE_CLI=/path/to/mscore ./scripts/run.sh ... --pdf`
+
+MusicXML は [MuseScore](https://musescore.org/) で開いて編集することもできます。
