@@ -1,6 +1,6 @@
 # music_convert_to_score
 
-MP3 などの音声を、ピアノ向けに編集しやすい **MIDI / MusicXML** に変換する CLI です。
+MP3などの音声を、ピアノ向けの譜面として、編集しやすい **MIDI / MusicXML** に変換する CLI です。
 
 [Spotify Basic Pitch](https://github.com/spotify/basic-pitch) で転写し、[music21](https://web.mit.edu/music21/) で MusicXML を出力します。出力の品質調整や限界については [docs/EVAL_NOTES.md](docs/EVAL_NOTES.md) を参照してください。
 
@@ -63,11 +63,25 @@ cd /path/to/music_convert_to_score
 mise exec -- uv run music-convert-to-score path/to/song.mp3 -o output
 ```
 
-**出力**
+### 対応する拡張子
 
-- `output/`（`-o` で変更可）に MIDI と、既定では同名の MusicXML
-- MusicXML は [MuseScore](https://musescore.org/) などで開いて確認・編集
+**入力（音声）** — [Basic Pitch](https://github.com/spotify/basic-pitch) がサポートする形式。拡張子は**小文字・大文字どちらでも可**（例: `.MP3`）。
 
-**入力**
+| 拡張子 |
+|--------|
+| `.mp3` |
+| `.wav` |
+| `.flac` |
+| `.ogg` |
+| `.m4a` |
 
-- MP3 / WAV / FLAC など（ffmpeg 経由でデコード）
+上記以外（例: `.aac`, `.wma`）は CLI がエラーで止めます。別形式は事前に変換してください。
+
+**出力**（`-o` で指定したディレクトリ）
+
+| 種類 | 拡張子 | 備考 |
+|------|--------|------|
+| MIDI | `.mid` | 常に生成 |
+| MusicXML | `.musicxml` | 既定で生成（`--midi-only` で省略） |
+
+MusicXML は [MuseScore](https://musescore.org/) などで開いて確認・編集します。
