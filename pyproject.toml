@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "music-convert-to-score"
+version = "0.1.0"
+description = "CLI: MP3/audio to piano-oriented MIDI and MusicXML via Basic Pitch"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+license = { text = "MIT" }
+dependencies = [
+    "basic-pitch>=0.4.0",
+    "music21>=9.1.0",
+    "setuptools>=69,<82",  # pkg_resources (resampy); 82+ drops pkg_resources
+]
+
+[project.scripts]
+music-convert-to-score = "music_convert_to_score.interfaces.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.uv]
+package = true
+# Rolling "wait N days before new uploads" is applied at lock time via scripts/lock-deps.sh
+# (--exclude-newer). Install time uses uv.lock as-is (scripts/setup.sh: audit + --frozen).
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

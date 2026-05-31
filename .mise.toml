@@ -1,0 +1,7 @@
+# Python / uv / ffmpeg are installed under mise's data dir (not system Python).
+# Run: mise install && ./scripts/setup.sh
+
+[tools]
+python = "3.11"
+uv = "latest"
+ffmpeg = "latest"
