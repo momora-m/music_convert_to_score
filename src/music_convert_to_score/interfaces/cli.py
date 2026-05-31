@@ -15,6 +15,7 @@ from music_convert_to_score.domain.models import (
     TranscriptionJob,
     TranscriptionParams,
 )
+from music_convert_to_score.infrastructure.audio_formats import supported_audio_suffixes_display
 from music_convert_to_score.infrastructure.basic_pitch import BasicPitchTranscriber
 from music_convert_to_score.infrastructure.music21_exporter import Music21ScoreExporter
 
@@ -30,7 +31,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "input",
         type=Path,
-        help="Input audio file (e.g. .mp3, .wav, .flac)",
+        help=f"Input audio file ({supported_audio_suffixes_display()})",
     )
     parser.add_argument(
         "-o",

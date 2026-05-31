@@ -7,13 +7,17 @@ from basic_pitch.inference import predict_and_save
 
 from music_convert_to_score.domain.exceptions import TranscriptionError
 from music_convert_to_score.domain.models import MidiArtifact, TranscriptionJob
+from music_convert_to_score.infrastructure.audio_formats import (
+    OUTPUT_MIDI_SUFFIXES,
+    validate_audio_suffix,
+)
 
 
 def _find_midi_files(directory: Path) -> list[Path]:
     return sorted(
         p
         for p in directory.iterdir()
-        if p.is_file() and p.suffix.lower() in {".mid", ".midi"}
+        if p.is_file() and p.suffix.lower() in OUTPUT_MIDI_SUFFIXES
     )
 
 
@@ -24,6 +28,11 @@ class BasicPitchTranscriber:
 
         if not input_path.is_file():
             raise TranscriptionError(f"Input file not found: {input_path}")
+
+        try:
+            validate_audio_suffix(input_path)
+        except ValueError as exc:
+            raise TranscriptionError(str(exc)) from exc
 
         output_dir.mkdir(parents=True, exist_ok=True)
 

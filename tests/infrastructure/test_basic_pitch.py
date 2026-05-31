@@ -20,6 +20,13 @@ def _job(audio: Path, output: Path) -> TranscriptionJob:
     )
 
 
+def test_transcribe_raises_when_extension_unsupported(tmp_path: Path) -> None:
+    audio = tmp_path / "song.aac"
+    audio.write_bytes(b"fake")
+    with pytest.raises(TranscriptionError, match="Unsupported audio extension"):
+        BasicPitchTranscriber().transcribe(_job(audio, tmp_path / "out"))
+
+
 def test_transcribe_raises_when_input_missing(tmp_path: Path) -> None:
     with pytest.raises(TranscriptionError, match="not found"):
         BasicPitchTranscriber().transcribe(
